@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A TVmaze-powered episode guide for browsing seasons and planning watch time.">
+  <title>SeasonLens | TV Episode Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="SeasonLens home">
+      <span class="brand-mark" aria-hidden="true">SL</span>
+      <span>SeasonLens</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">TV episode guide</p>
+        <h1 id="page-title">Find your next binge.</h1>
+        <p class="hero-copy">Search a series, explore every season, and calculate the watch time before you press play.</p>
+      </div>
+
+      <form id="search-form" class="search-panel" role="search">
+        <label for="show-search">Search by show title</label>
+        <div class="search-row">
+          <input id="show-search" name="query" type="search" placeholder="Try 'The Expanse'..." autocomplete="off" required>
+          <button id="search-button" type="submit">Search</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="status" class="status" role="status" aria-live="polite">
+      <p>Search for a show to begin.</p>
+    </section>
+
+    <section id="search-results" class="results-section" aria-labelledby="results-heading" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Step 1</p>
+          <h2 id="results-heading">Choose a show</h2>
+        </div>
+        <p id="result-count"></p>
+      </div>
+      <div id="show-results" class="show-results"></div>
+    </section>
+
+    <section id="show-details" class="details-section" aria-labelledby="show-title" hidden>
+      <div class="show-summary">
+        <img id="show-image" src="" alt="">
+        <div class="show-summary-copy">
+          <p class="eyebrow">Selected show</p>
+          <h2 id="show-title"></h2>
+          <p id="show-meta" class="show-meta"></p>
+          <div id="show-genres" class="genre-list"></div>
+          <p id="show-summary"></p>
+        </div>
+      </div>
+
+      <div class="planner">
+        <div class="section-heading planner-heading">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2>Plan the watch</h2>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Episode filters">
+          <div>
+            <label for="season-select">Season</label>
+            <select id="season-select">
+              <option value="all">All seasons</option>
+            </select>
+          </div>
+          <button id="failure-demo" class="secondary-button" type="button">Test failure state</button>
+        </div>
+
+        <div class="stats" aria-label="Episode totals">
+          <article>
+            <span>Episodes</span>
+            <strong id="episode-total">0</strong>
+          </article>
+          <article>
+            <span>Total runtime</span>
+            <strong id="runtime-total">0 min</strong>
+          </article>
+          <article>
+            <span>Average episode</span>
+            <strong id="runtime-average">0 min</strong>
+          </article>
+        </div>
+
+        <figure class="chart-panel">
+          <figcaption>Episode count by season</figcaption>
+          <div class="chart-scroll">
+            <canvas id="season-chart" width="900" height="280" role="img" aria-label="Episode count by season"></canvas>
+          </div>
+          <p id="chart-text" class="chart-text"></p>
+        </figure>
+
+        <div id="episode-status" class="status compact" role="status" aria-live="polite" hidden></div>
+        <div id="episode-list" class="episode-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a>. TVmaze data and images are used under their terms.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
